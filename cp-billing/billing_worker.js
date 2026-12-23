@@ -18,7 +18,7 @@ ok = False
 try:
     ok, ctx = run_billing.run(a['mode'], a['weights'], a['gen'], start, end, out='/out', register=False,
                               local_card=a.get('card') or None, billing_sheet=a.get('bsheet') or None, accounts=a.get('accounts') or None,
-                              check_only=bool(a.get('check')))
+                              check_only=bool(a.get('check')), orders=a.get('orders') or None)
 except Exception:
     traceback.print_exc()
 if os.path.isdir('/out') and os.listdir('/out'):
